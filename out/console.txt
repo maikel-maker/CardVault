@@ -1,0 +1,46 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of kernel
+12-09 07:52:10.142  2771  2771 I CardVault: js: 07:52:10 SELFTEST début
+12-09 07:52:10.189  2771  2771 I CardVault: [web] ouvre https://www.ebay.com/sch/i.html?_nkw=garbage%20pail%20kids%20adam%20bomb%208a&LH_Sold=1&LH_Complete=1&_sop=13&_ipg=60
+12-09 07:52:19.910  2771  2771 I CardVault: js: 07:52:19 PROBE ebay 0 {"title":"Error Page | eBay","url":"https://www.ebay.com/sch/i.html?_nkw=garbage%20pail%20kids%20adam%20bomb%208a&LH_Sold=1&LH_Complete=1&_sop=13&_ipg=60","counts":"ul.srp-results > li=0 li.s-item=0 li.s-card=0 .s-card__price=0 .s-item__price=0 [id^=\"productRow\"]=0 a[href*=\"/Products/Singles/\"]=0 dt=0 .table-body=0","text":"SORRY Something went wrong on our end 0.c70e2017.1796802730.7760b005 Please go back and try again. Copyright © 1995-2026 eBay Inc. All Rights Reserved.","ex":"<body><main class=\"main-content\"><div class=\"status--container\"><div class=\"error-header\"><div class=\"error-header__text-block\"><p class=\"error-header__headline\">SORRY</p><div id=\"error-info\"><p>Something went wrong on our end</p><hr><p class=\"reference-id\">0.c70e2017.1796802730.7760b005</p><hr><p>Please go back and try again.</p></div></div></div></div></main><footer id=\"glbfooter\"><p>Copyri
+12-09 07:52:19.910  2771  2771 I CardVault: js: 07:52:19 PROBE ebay 1 ght © 1995-2026 eBay Inc. All Rights Reserved.</p></footer><script type=\"text/javascript\" src=\"/UOJzVZ/3bu/9hG/lwZsqw/0zY3mG1OGi/ZTMvEQ4D/GAA/EZBRQHhZ8AQ?v=8440a151-c70b-de38-f72e-389f335c1720\" defer=\"\"></script></body>"}
+12-09 07:52:19.910  2771  2771 I CardVault: [web] ouvre https://www.cardmarket.com/en/Pokemon/Products/Search?searchString=Charizard
+12-09 07:52:29.630  2771  2771 I CardVault: js: 07:52:29 PROBE cm 0 {"title":"","url":"https://www.cardmarket.com/en/Pokemon/Products/Search?searchString=Charizard","counts":"ul.srp-results > li=0 li.s-item=0 li.s-card=0 .s-card__price=0 .s-item__price=0 [id^=\"productRow\"]=0 a[href*=\"/Products/Singles/\"]=0 dt=0 .table-body=0","text":"Please login to continue","ex":"<body><pre style=\"word-wrap: break-word; white-space: pre-wrap;\">Please login to continue</pre></body>"}
+12-09 07:52:29.631  2771  2771 I CardVault: [web] ouvre https://www.pricecharting.com/search-products?type=prices&q=garbage%20pail%20kids%20adam%20bomb
+12-09 07:52:32.150  2771  2771 I CardVault: js: 07:52:32 SELFTEST pc-search gpk : 40 résultats · 1er = ADAM Bomb #8a | 1985 Garbage Pail Kids | 99.97 $ | img=oui
+12-09 07:52:32.150  2771  2771 I CardVault: [web] ouvre https://www.pricecharting.com/game/1985-garbage-pail-kids/adam-bomb-8a
+12-09 07:52:34.664  2771  2771 I CardVault: js: 07:52:34 SELFTEST pc-fiche gpk : 92.17 €
+12-09 07:52:34.664  2771  2771 I CardVault: [web] ouvre https://www.ebay.com/sch/i.html?_nkw=garbage%20pail%20kids%20ADAM%20Bomb%208a%20-psa%20-bgs%20-cgc%20-sgc%20-graded%20-slab%20-lot&LH_Sold=1&LH_Complete=1&_sop=13&_ipg=60
+12-09 07:52:40.774  2771  2771 I CardVault: js: 07:52:40 eBay a refusé, nouvel essai
+12-09 07:52:44.774  2771  2771 I CardVault: [web] ouvre https://www.ebay.com/sch/i.html?_nkw=garbage%20pail%20kids%20ADAM%20Bomb%208a%20-psa%20-bgs%20-cgc%20-sgc%20-graded%20-slab%20-lot&LH_Sold=1&LH_Complete=1&_sop=13&_ipg=60
+12-09 07:52:50.883  2771  2771 I CardVault: js: 07:52:50 SELFTEST ebay gpk : ERREUR bloqué par eBay q=garbage pail kids ADAM Bomb 8a
+12-09 07:52:50.884  2771  2771 I CardVault: [web] ouvre https://www.pricecharting.com/search-products?type=prices&q=spongebob%2025th%20anniversary%20spongebob%20squarepants
+12-09 07:52:53.391  2771  2771 I CardVault: js: 07:52:53 SELFTEST pc-search sponge : 40 résultats · 1er = A Smelly Smell that Smells Smelly #25-6 | 2025 Topps Chrome SpongeBob SquarePants 25th Anniversary Insert | 20 $ | img=oui
+12-09 07:52:53.391  2771  2771 I CardVault: [web] ouvre https://www.pricecharting.com/game/2025-topps-chrome-spongebob-squarepants-25th-anniversary-insert/a-smelly-smell-that-smells-smelly-25-6
+12-09 07:52:55.895  2771  2771 I CardVault: js: 07:52:55 SELFTEST pc-fiche sponge : 18.44 €
+12-09 07:52:55.895  2771  2771 I CardVault: [web] ouvre https://www.ebay.com/sch/i.html?_nkw=spongebob%20A%20Smelly%20Smell%20that%20Smells%20Smelly%2025%20-psa%20-bgs%20-cgc%20-sgc%20-graded%20-slab%20-lot&LH_Sold=1&LH_Complete=1&_sop=13&_ipg=60
+12-09 07:53:02.005  2771  2771 I CardVault: js: 07:53:02 eBay a refusé, nouvel essai
+12-09 07:53:06.006  2771  2771 I CardVault: [web] ouvre https://www.ebay.com/sch/i.html?_nkw=spongebob%20A%20Smelly%20Smell%20that%20Smells%20Smelly%2025%20-psa%20-bgs%20-cgc%20-sgc%20-graded%20-slab%20-lot&LH_Sold=1&LH_Complete=1&_sop=13&_ipg=60
+12-09 07:53:12.116  2771  2771 I CardVault: js: 07:53:12 SELFTEST ebay sponge : ERREUR bloqué par eBay q=spongebob A Smelly Smell that Smells Smelly 25
+12-09 07:53:12.116  2771  2771 I CardVault: [web] ouvre https://www.pricecharting.com/search-products?type=prices&q=one%20piece%20shanks%20OP01-120
+12-09 07:53:14.621  2771  2771 I CardVault: js: 07:53:14 SELFTEST pc-search op : 14 résultats · 1er = Shanks [Manga Alternate Art] OP01-120 | One Piece Romance Dawn | 1341.54 $ | img=oui
+12-09 07:53:14.621  2771  2771 I CardVault: [web] ouvre https://www.pricecharting.com/game/one-piece-romance-dawn/shanks-manga-alternate-art-op01-120
+12-09 07:53:17.127  2771  2771 I CardVault: js: 07:53:17 SELFTEST pc-fiche op : 1236.90 €
+12-09 07:53:17.127  2771  2771 I CardVault: [web] ouvre https://www.ebay.com/sch/i.html?_nkw=one%20piece%20Shanks%20OP01-120%20OP01-120%20-psa%20-bgs%20-cgc%20-sgc%20-graded%20-slab%20-lot&LH_Sold=1&LH_Complete=1&_sop=13&_ipg=60
+12-09 07:53:23.236  2771  2771 I CardVault: js: 07:53:23 eBay a refusé, nouvel essai
+12-09 07:53:27.237  2771  2771 I CardVault: [web] ouvre https://www.ebay.com/sch/i.html?_nkw=one%20piece%20Shanks%20OP01-120%20OP01-120%20-psa%20-bgs%20-cgc%20-sgc%20-graded%20-slab%20-lot&LH_Sold=1&LH_Complete=1&_sop=13&_ipg=60
+12-09 07:53:33.346  2771  2771 I CardVault: js: 07:53:33 SELFTEST ebay op : ERREUR bloqué par eBay q=one piece Shanks OP01-120 OP01-120
+12-09 07:53:33.346  2771  2771 I CardVault: [web] ouvre https://www.cardmarket.com/en/OnePiece/Products/Search?searchString=Shanks%20OP01-120#num=OP01-120
+12-09 07:53:35.851  2771  2771 I CardVault: js: 07:53:35 SELFTEST cm op : ERREUR Cardmarket demande de se connecter https://www.cardmarket.com/en/OnePiece/Products/Search?searchString=Shanks%20OP01-120#num=OP01-120
+12-09 07:53:35.852  2771  2771 I CardVault: [web] ouvre https://www.pricecharting.com/search-products?type=prices&q=pokemon%20charizard%204
+12-09 07:53:38.357  2771  2771 I CardVault: js: 07:53:38 SELFTEST pc-search pk : 32 résultats · 1er = Charizard #4 | Pokemon 30th Celebration | 141.47 $ | img=oui
+12-09 07:53:38.358  2771  2771 I CardVault: [web] ouvre https://www.pricecharting.com/game/pokemon-30th-celebration/charizard-4
+12-09 07:53:40.861  2771  2771 I CardVault: js: 07:53:40 SELFTEST pc-fiche pk : 130.44 €
+12-09 07:53:40.862  2771  2771 I CardVault: [web] ouvre https://www.ebay.com/sch/i.html?_nkw=pokemon%20Charizard%204%20-psa%20-bgs%20-cgc%20-sgc%20-graded%20-slab%20-lot&LH_Sold=1&LH_Complete=1&_sop=13&_ipg=60
+12-09 07:53:46.971  2771  2771 I CardVault: js: 07:53:46 eBay a refusé, nouvel essai
+12-09 07:53:50.972  2771  2771 I CardVault: [web] ouvre https://www.ebay.com/sch/i.html?_nkw=pokemon%20Charizard%204%20-psa%20-bgs%20-cgc%20-sgc%20-graded%20-slab%20-lot&LH_Sold=1&LH_Complete=1&_sop=13&_ipg=60
+12-09 07:53:57.081  2771  2771 I CardVault: js: 07:53:57 SELFTEST ebay pk : ERREUR bloqué par eBay q=pokemon Charizard 4
+12-09 07:53:57.082  2771  2771 I CardVault: [web] ouvre https://www.cardmarket.com/en/Pokemon/Products/Search?searchString=Charizard#num=4
+12-09 07:53:59.586  2771  2771 I CardVault: js: 07:53:59 SELFTEST cm pk : ERREUR Cardmarket demande de se connecter https://www.cardmarket.com/en/Pokemon/Products/Search?searchString=Charizard#num=4
+12-09 07:53:59.586  2771  2771 I CardVault: js: 07:53:59 SELFTEST fin
