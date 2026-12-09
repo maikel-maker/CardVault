@@ -25,7 +25,7 @@ shot 05-sources 2
 adb shell input swipe 500 1800 500 400 300; shot 06-journal 1
 
 adb logcat -d -s CardVault > out/console.txt
-grep SELFTEST out/console.txt > out/selftest.txt
+grep -E "SELFTEST|PROBE" out/console.txt > out/selftest.txt
 adb logcat -d -b crash > out/crash.txt
 if grep -q "FATAL EXCEPTION" out/crash.txt; then echo "CRASH" > out/result.txt; cat out/crash.txt; exit 1; fi
 echo "OK" > out/result.txt

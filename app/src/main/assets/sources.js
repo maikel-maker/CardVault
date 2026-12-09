@@ -112,3 +112,14 @@ SCRAPERS.cm = function () {
   if (!pick) pick = links[0];
   return { go: new URL(pick.getAttribute('href'), location.href).href };
 };
+
+// ---------- Sonde de diagnostic : décrit la structure d'une page ----------
+SCRAPERS.probe = function () {
+  var d = document; if (!d.body) return null;
+  window.__cvT = window.__cvT || Date.now(); if (Date.now() - window.__cvT < 7000) return null;
+  var sel = ['ul.srp-results > li', 'li.s-item', 'li.s-card', '.s-card__price', '.s-item__price', '[id^="productRow"]', 'a[href*="/Products/Singles/"]', 'dt', '.table-body'];
+  var counts = sel.map(function (s) { return s + '=' + d.querySelectorAll(s).length; }).join(' ');
+  var lis = d.querySelectorAll('ul.srp-results > li, li.s-card, li.s-item, [id^="productRow"]');
+  var ex = lis.length ? lis[Math.min(2, lis.length - 1)].outerHTML.replace(/\s+/g, ' ').slice(0, 1800) : d.body.outerHTML.replace(/\s+/g, ' ').slice(0, 1800);
+  return { title: d.title, url: location.href, counts: counts, text: d.body.innerText.replace(/\s+/g, ' ').slice(0, 700), ex: ex };
+};

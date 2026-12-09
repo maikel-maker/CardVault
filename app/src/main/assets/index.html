@@ -403,6 +403,12 @@ function bind() {
 // ================== Autotest des sources ==================
 async function selfTest() {
   log('SELFTEST début');
+  var probes = [['ebay', 'https://www.ebay.com/sch/i.html?_nkw=' + encodeURIComponent('garbage pail kids adam bomb 8a') + '&LH_Sold=1&LH_Complete=1&_sop=13&_ipg=60'], ['cm', 'https://www.cardmarket.com/en/Pokemon/Products/Search?searchString=Charizard']];
+  for (var pi = 0; pi < probes.length; pi++) {
+    var pr = await scrape(probes[pi][1], SCRAPERS.probe, 30000);
+    var js = JSON.stringify(pr);
+    for (var off = 0; off < js.length; off += 900) log('PROBE ' + probes[pi][0] + ' ' + (off / 900) + ' ' + js.slice(off, off + 900));
+  }
   toast('Test des sources en cours (1-2 min)…');
   var tests = [['gpk', 'garbage pail kids adam bomb'], ['sponge', 'spongebob 25th anniversary spongebob squarepants'], ['op', 'one piece shanks OP01-120'], ['pk', 'pokemon charizard 4']];
   for (var i = 0; i < tests.length; i++) {
