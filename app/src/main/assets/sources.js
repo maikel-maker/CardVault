@@ -52,6 +52,7 @@ SCRAPERS.ebay = function () {
   window.__cvT = window.__cvT || Date.now(); var waited = Date.now() - window.__cvT;
   var head = (d.title || '') + ' ' + d.body.innerText.slice(0, 600);
   if (/pardon our interruption|security measure|captcha|are you a human|robot/i.test(head)) return waited > 20000 ? { err: 'blocked', title: d.title } : null;
+  if (/error page/i.test(d.title) || /something went wrong on our end/i.test(head)) return waited > 3000 ? { err: 'blocked', title: d.title } : null;
   var lis = d.querySelectorAll('ul.srp-results > li');
   if (!lis.length) lis = d.querySelectorAll('li.s-item, li.s-card');
   if (!lis.length) {
@@ -83,6 +84,7 @@ SCRAPERS.cm = function () {
   window.__cvT = window.__cvT || Date.now(); var waited = Date.now() - window.__cvT;
   var head = (d.title || '') + ' ' + d.body.innerText.slice(0, 300);
   if (/just a moment|attention required|verify you are human|checking your browser/i.test(head)) return waited > 25000 ? { err: 'blocked', title: d.title } : null;
+  if (/please log ?in to continue/i.test(head)) return { err: 'login', title: d.title };
   function num(s) { if (!s) return null; var m = String(s).match(/([\d.,]+)\s*€/); if (!m) return null; var v = m[1]; if (/,\d{2}$/.test(v)) v = v.replace(/\./g, '').replace(',', '.'); else v = v.replace(/,/g, ''); return parseFloat(v); }
   if (/\/Products\/Singles\//.test(location.pathname)) {
     if (d.readyState !== 'complete' && waited < 8000) return null;

@@ -157,7 +157,8 @@ async function srcEbay(card) {
   var q = ebayQuery(card);
   var url = 'https://www.ebay.com/sch/i.html?_nkw=' + encodeURIComponent(q + ' -psa -bgs -cgc -sgc -graded -slab -lot') + '&LH_Sold=1&LH_Complete=1&_sop=13&_ipg=60';
   var r = await scrape(url, SCRAPERS.ebay, 40000);
-  if (r.err) { setDiag('ebay', false, r.err === 'blocked' ? 'bloqué (contrôle anti-robot)' : r.err); return { ok: false, msg: r.err === 'blocked' ? 'bloqué par eBay' : r.err, url: url }; }
+  if (r.err === 'blocked') { log('eBay a refusé, nouvel essai'); await new Promise(function (ok) { setTimeout(ok, 4000); }); r = await scrape(url, SCRAPERS.ebay, 40000); }
+  if (r.err) { setDiag('ebay', false, r.err === 'blocked' ? 'bloqué par eBay — ouvre eBay une fois ici, puis réessaie' : r.err); return { ok: false, msg: r.err === 'blocked' ? 'bloqué par eBay' : r.err, url: url }; }
   var words = cleanName(card.name).toLowerCase().split(/\s+/).filter(function (w) { return w.length >= 3; });
   var num = cardNumber(card.name).toLowerCase();
   var vals = [];
@@ -171,7 +172,7 @@ async function srcEbay(card) {
   });
   var med = median(vals);
   if (med != null && vals.length >= 3) { vals = vals.filter(function (v) { return v >= med / 3 && v <= med * 3; }); med = median(vals); }
-  setDiag('ebay', true, (r.items || []).length + ' annonces lues');
+  setDiag('ebay', (r.items || []).length > 0, (r.items || []).length + ' annonces lues' + (r.note ? ' (' + r.note + ')' : ''));
   if (med == null) return { ok: false, msg: 'aucune vente comparable trouvée', url: url, n: 0 };
   return { ok: true, eur: med, n: vals.length, msg: vals.length + ' vente' + (vals.length > 1 ? 's' : '') + ' conclue' + (vals.length > 1 ? 's' : '') + ' — médiane', url: url, weak: vals.length < 3 };
 }
@@ -180,7 +181,10 @@ async function srcCM(card) {
   var c = cat(card.cat); if (!c.cm) return null;
   var url = card.cmUrl || ('https://www.cardmarket.com/en/' + c.cm + '/Products/Search?searchString=' + encodeURIComponent(cleanName(card.name)) + '#num=' + encodeURIComponent(cardNumber(card.name)));
   var r = await scrape(url, SCRAPERS.cm, 45000);
-  if (r.err) { setDiag('cm', false, r.err === 'blocked' ? 'bloqué (contrôle anti-robot) — ouvre Cardmarket une fois dans Sources' : r.err); return { ok: false, msg: r.err === 'blocked' ? 'bloqué par Cardmarket' : r.err, url: card.cmUrl || url }; }
+  if (r.err) {
+    var why = r.err === 'blocked' ? 'bloqué (contrôle anti-robot) — ouvre Cardmarket une fois ici' : r.err === 'login' ? 'demande une connexion — ouvre Cardmarket ici et connecte-toi une fois' : r.err;
+    setDiag('cm', false, why); return { ok: false, msg: r.err === 'login' ? 'Cardmarket demande de se connecter' : r.err === 'blocked' ? 'bloqué par Cardmarket' : r.err, url: card.cmUrl || url };
+  }
   var v = r.trend != null ? r.trend : r.avg30;
   if (v == null) { setDiag('cm', false, 'prix introuvable'); return { ok: false, msg: 'prix introuvable', url: r.url || url }; }
   if (!card.cmUrl && r.url) card.cmUrl = r.url;
@@ -404,7 +408,7 @@ function bind() {
 async function selfTest() {
   log('SELFTEST début');
   var probes = [['ebay', 'https://www.ebay.com/sch/i.html?_nkw=' + encodeURIComponent('garbage pail kids adam bomb 8a') + '&LH_Sold=1&LH_Complete=1&_sop=13&_ipg=60'], ['cm', 'https://www.cardmarket.com/en/Pokemon/Products/Search?searchString=Charizard']];
-  for (var pi = 0; pi < probes.length; pi++) {
+  for (var pi = 0; args.selftest && pi < probes.length; pi++) {
     var pr = await scrape(probes[pi][1], SCRAPERS.probe, 30000);
     var js = JSON.stringify(pr);
     for (var off = 0; off < js.length; off += 900) log('PROBE ' + probes[pi][0] + ' ' + (off / 900) + ' ' + js.slice(off, off + 900));
